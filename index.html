@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misi Detektif Jaringanku - Lembar Jawaban Digital</title>
+<style>
+  :root {
+    --blue:#2374d3; --orange:#f28b22; --green:#26966a; --purple:#8150c8;
+    --ink:#263238; --muted:#66727a; --paper:#fff; --bg:#eef2f6; --line:#d7dee5;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:18px 12px 30px; background:var(--bg); color:var(--ink);
+         font-family:Arial, Helvetica, sans-serif; }
+  .sheet { width:min(100%, 820px); margin:0 auto; background:var(--paper);
+           border:1px solid #d5dce3; border-radius:18px; overflow:hidden;
+           box-shadow:0 8px 28px rgba(25,45,65,.08); }
+  .topbar { background:var(--blue); color:#fff; padding:20px 22px; }
+  .eyebrow { font-size:11px; font-weight:700; letter-spacing:.6px; margin-bottom:6px; opacity:.9; }
+  h1 { font-size:25px; line-height:1.15; margin:0 0 5px; }
+  .subtitle { font-size:13px; margin:0; opacity:.95; }
+  .content { padding:20px 22px 26px; }
+  .identity { display:grid; grid-template-columns:1fr 1fr; gap:13px 18px; margin-bottom:17px; }
+  .field label, .field-title { display:block; font-size:13px; font-weight:700; margin-bottom:6px; }
+  input[type="text"], input[type="number"], textarea {
+    width:100%; border:1px solid #b9c4ce; border-radius:7px; padding:10px;
+    font:inherit; font-size:14px; color:var(--ink); background:#fff;
+  }
+  input:focus, textarea:focus { outline:2px solid #a9cdf8; border-color:var(--blue); }
+  textarea { min-height:76px; resize:vertical; }
+  .instruction { background:#fff2bf; border-radius:10px; padding:12px 14px;
+    font-size:13px; line-height:1.5; margin:0 0 18px; }
+  .section-title { background:var(--orange); color:#fff; padding:11px 14px;
+    border-radius:10px; font-weight:700; margin:22px 0 13px; }
+  .question { border:1.5px solid var(--line); border-radius:13px; padding:14px;
+    margin:12px 0; }
+  .qhead { display:flex; align-items:flex-start; gap:10px; margin-bottom:12px; }
+  .qnum { width:29px; height:29px; border-radius:50%; color:#fff; display:grid;
+    place-items:center; font-weight:700; flex:0 0 29px; background:var(--blue); }
+  .qtitle { font-size:14px; font-weight:700; line-height:1.45; padding-top:5px; }
+  .hint { font-size:12px; color:var(--muted); margin:7px 0 0; }
+  .inline-field { display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+  .inline-field input { max-width:240px; }
+  .inline-field .short { width:95px; }
+  .tester-grid { display:grid; grid-template-columns:repeat(8, minmax(35px, 1fr)); gap:8px; }
+  .tester-cell { display:flex; flex-direction:column; align-items:center; gap:5px; font-size:12px; }
+  .tester-cell input { width:21px; height:21px; accent-color:var(--orange); }
+  .ip-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; max-width:370px; }
+  .ip-grid input { text-align:center; }
+  .ping-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; }
+  .choice-row { display:flex; flex-wrap:wrap; gap:10px 18px; }
+  .choice { display:inline-flex; align-items:center; gap:7px; font-size:13px; cursor:pointer; }
+  .choice input { width:17px; height:17px; accent-color:var(--blue); }
+  .subfield { margin-top:12px; }
+  .subfield label { display:block; font-size:13px; font-weight:700; margin-bottom:6px; }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .actions { display:flex; justify-content:center; margin-top:25px; }
+  button { border:0; border-radius:9px; padding:14px 25px; background:var(--blue);
+    color:white; font-size:15px; font-weight:700; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:wait; }
+  .status { min-height:22px; margin-top:12px; text-align:center; font-size:13px; color:#46545e; }
+  .warning-note { margin-top:14px; text-align:center; color:#7a858d; font-size:11px; }
+  @media(max-width:560px) {
+    body { padding:8px 5px 18px; }
+    .content { padding:15px 12px 22px; }
+    .topbar { padding:17px; }
+    h1 { font-size:21px; }
+    .identity, .two-col { grid-template-columns:1fr; gap:10px; }
+    .tester-grid { gap:4px; }
+    .tester-cell { font-size:11px; }
+    .ping-grid { grid-template-columns:1fr; }
+    .question { padding:12px; }
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="topbar">
+    <div class="eyebrow">LKPD DIGITAL · INFORMATIKA KELAS VIII</div>
+    <h1>Misi Detektif Jaringanku</h1>
+    <p class="subtitle">Lembar Jawaban Digital — isi berdasarkan hasil praktikmu sendiri.</p>
+  </header>
+
+  <section class="content">
+    <form id="answerForm">
+      <div class="identity">
+        <div class="field"><label for="nama">Nama</label><input id="nama" name="nama" autocomplete="name" required></div>
+        <div class="field"><label for="kelas">Kelas</label><input id="kelas" name="kelas" required></div>
+        <div class="field"><label for="absen">No. Absen</label><input id="absen" name="absen" inputmode="numeric"></div>
+        <div class="field"><label for="tanggal">Tanggal</label><input id="tanggal" name="tanggal" type="text" placeholder="Contoh: 2 Desember 2026"></div>
+      </div>
+
+      <p class="instruction"><strong>Aturan:</strong> Isi dengan datamu sendiri. Amati laptop dan kabelmu, lakukan pengujian, lalu tulis hasil yang benar-benar kamu temukan. Jangan menyalin jawaban teman.</p>
+
+      <div class="section-title">Misi 1: Kabelku</div>
+
+      <section class="question">
+        <div class="qhead"><span class="qnum">1</span><div class="qtitle">Tulis kode yang terdapat pada label kabelmu.</div></div>
+        <div class="field"><label for="kodeKabel">Kode label kabel</label><input id="kodeKabel" name="kodeKabel" type="text" placeholder="Tuliskan kode kabelmu"></div>
+      </section>
+
+      <section class="question">
+        <div class="qhead"><span class="qnum" style="background:var(--orange)">2</span><div class="qtitle">Uji kabelmu dengan cable tester. Pilih nomor lampu yang menyala.</div></div>
+        <div class="tester-grid">
+          <label class="tester-cell"><input type="checkbox" name="lampu" value="1">1</label>
+          <label class="tester-cell"><input type="checkbox" name="lampu" value="2">2</label>
+          <label class="tester-cell"><input type="checkbox" name="lampu" value="3">3</label>
+          <label class="tester-cell"><input type="checkbox" name="lampu" value="4">4</label>
+          <label class="tester-cell"><input type="checkbox" name="lampu" value="5">5</label>
+          <label class="tester-cell"><input type="checkbox" name="lampu" value="6">6</label>
+          <label class="tester-cell"><input type="checkbox" name="lampu" value="7">7</label>
+          <label class="tester-cell"><input type="checkbox" name="lampu" value="8">8</label>
+        </div>
+        <p class="hint">Pilih semua nomor lampu yang menyala. Jumlah pilihan akan dihitung otomatis.</p>
+        <div class="inline-field subfield"><strong>Lampu yang menyala:</strong><strong id="lampCount">0</strong><span>dari 8</span></div>
+      </section>
+
+      <section class="question">
+        <div class="qhead"><span class="qnum" style="background:var(--green)">3</span><div class="qtitle">Berapa kali kamu melakukan crimping sampai kabelmu lulus?</div></div>
+        <div class="inline-field"><input class="short" id="jumlahCrimping" name="jumlahCrimping" type="number" min="0" step="1" placeholder="Jumlah"><span>kali</span></div>
+      </section>
+
+      <div class="section-title">Misi 2: Laptopku</div>
+
+      <section class="question">
+        <div class="qhead"><span class="qnum" style="background:var(--purple)">4</span><div class="qtitle">Buka Command Prompt. Ketik <code>ipconfig</code>. Tulis IP laptopmu.</div></div>
+        <div class="ip-grid" aria-label="Alamat IP">
+          <input name="ip1" inputmode="numeric" maxlength="3" aria-label="IP bagian pertama">
+          <input name="ip2" inputmode="numeric" maxlength="3" aria-label="IP bagian kedua">
+          <input name="ip3" inputmode="numeric" maxlength="3" aria-label="IP bagian ketiga">
+          <input name="ip4" inputmode="numeric" maxlength="3" aria-label="IP bagian keempat">
+        </div>
+        <p class="hint">Isi empat bagian alamat IP. Contoh format: 192 . 168 . 1 . 10</p>
+      </section>
+
+      <section class="question">
+        <div class="qhead"><span class="qnum">5</span><div class="qtitle">Ketik <code>ping</code> ke laptop temanmu. Tulis hasilnya.</div></div>
+        <div class="ping-grid">
+          <div class="field"><label for="terkirim">Terkirim</label><input id="terkirim" name="terkirim" type="number" min="0" placeholder="Jumlah"></div>
+          <div class="field"><label for="diterima">Diterima</label><input id="diterima" name="diterima" type="number" min="0" placeholder="Jumlah"></div>
+          <div class="field"><label for="hilang">Hilang</label><input id="hilang" name="hilang" type="number" min="0" placeholder="Jumlah"></div>
+        </div>
+        <div class="inline-field subfield"><label for="waktuRata" style="margin:0;font-size:13px;font-weight:700">Waktu rata-rata:</label><input class="short" id="waktuRata" name="waktuRata" type="number" min="0" step="any" placeholder="ms"><span>ms</span></div>
+      </section>
+
+      <div class="section-title">Misi 3: Kartu Kejutan</div>
+
+      <section class="question">
+        <div class="qhead"><span class="qnum" style="background:var(--orange)">6</span><div class="qtitle">Ambil 1 Kartu Kejutan dari guru. Tulis nomor kartu dan isi kartu.</div></div>
+        <div class="field"><label for="nomorKartu">Nomor kartu</label><input id="nomorKartu" name="nomorKartu" type="text" placeholder="Nomor kartu"></div>
+        <div class="subfield"><label for="isiKartu">Isi kartu</label><textarea id="isiKartu" name="isiKartu" placeholder="Tuliskan isi kartu kejutan yang kamu dapatkan"></textarea></div>
+      </section>
+
+      <section class="question">
+        <div class="qhead"><span class="qnum" style="background:var(--green)">7</span><div class="qtitle">Tebak dulu! Setelah kartu dipakai, ping akan:</div></div>
+        <div class="choice-row">
+          <label class="choice"><input type="radio" name="prediksiPing" value="BERHASIL" required> BERHASIL</label>
+          <label class="choice"><input type="radio" name="prediksiPing" value="GAGAL"> GAGAL</label>
+        </div>
+        <div class="subfield"><label for="alasanPrediksi">Alasan tebakanku</label><textarea id="alasanPrediksi" name="alasanPrediksi" placeholder="Jelaskan alasanmu"></textarea></div>
+      </section>
+
+      <section class="question">
+        <div class="qhead"><span class="qnum" style="background:var(--purple)">8</span><div class="qtitle">Coba sekarang! Ketik ping. Pilih hasil pengujian dan apakah tebakanmu benar.</div></div>
+        <div class="subfield"><span class="field-title">Hasil ping</span>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="hasilPing" value="BERHASIL"> BERHASIL</label>
+            <label class="choice"><input type="radio" name="hasilPing" value="GAGAL"> GAGAL</label>
+          </div>
+        </div>
+        <div class="subfield"><span class="field-title">Tebakanku</span>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="tebakan" value="BENAR"> BENAR</label>
+            <label class="choice"><input type="radio" name="tebakan" value="SALAH"> SALAH</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="question">
+        <div class="qhead"><span class="qnum">9</span><div class="qtitle">Kenapa begitu? Centang satu penyebab yang paling sesuai.</div></div>
+        <div class="choice-row">
+          <label class="choice"><input type="checkbox" name="penyebab" value="IP beda jaringan"> IP beda jaringan</label>
+          <label class="choice"><input type="checkbox" name="penyebab" value="Kabel bermasalah"> Kabel bermasalah</label>
+          <label class="choice"><input type="checkbox" name="penyebab" value="Adapter mati"> Adapter mati</label>
+          <label class="choice"><input type="checkbox" name="penyebab" value="Firewall"> Firewall</label>
+        </div>
+        <div class="subfield"><label for="penyebabLain">Lainnya (jika ada)</label><input id="penyebabLain" name="penyebabLain" type="text" placeholder="Tuliskan penyebab lain"></div>
+      </section>
+
+      <section class="question">
+        <div class="qhead"><span class="qnum" style="background:var(--orange)">10</span><div class="qtitle">Ceritakan pengalamanmu selama kegiatan.</div></div>
+        <div class="two-col">
+          <div class="field"><label for="tersulit">Hal tersulit hari ini</label><textarea id="tersulit" name="tersulit" placeholder="Apa bagian yang paling sulit?"></textarea></div>
+          <div class="field"><label for="caraMengatasi">Cara aku mengatasinya</label><textarea id="caraMengatasi" name="caraMengatasi" placeholder="Apa yang kamu lakukan untuk mengatasinya?"></textarea></div>
+        </div>
+      </section>
+
+      <div class="actions"><button id="submitBtn" type="submit">KUMPULKAN JAWABAN</button></div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="warning-note">Catatan: perpindahan tab selama pengerjaan dapat tercatat pada sistem.</div>
+    </form>
+  </section>
+</main>
+
+<script>
+  // URL Web App Google Apps Script yang digunakan pada lembar jawaban sebelumnya.
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby5XvFUQPNU5d0O-tGYUMiRQ2nXUnXpruHjTlVKCpYMJKlVrCHKDp2Ulk_PjRVX5Qdq/exec";
+  const MAX_WARNINGS = 3;
+
+  const form = document.getElementById("answerForm");
+  const submitBtn = document.getElementById("submitBtn");
+  const statusBox = document.getElementById("status");
+  let warningCount = 0;
+  let violationLog = [];
+  let submitted = false;
+  let quizActive = true;
+
+  document.querySelectorAll('input[name="lampu"]').forEach(el => {
+    el.addEventListener("change", () => {
+      document.getElementById("lampCount").textContent =
+        document.querySelectorAll('input[name="lampu"]:checked').length;
+    });
+  });
+
+  function recordTabViolation() {
+    if (!quizActive || submitted || document.visibilityState !== "hidden") return;
+    warningCount++;
+    violationLog.push({
+      ke: warningCount,
+      waktu: new Date().toISOString(),
+      kejadian: "Berpindah dari tab lembar jawaban"
+    });
+    if (warningCount < MAX_WARNINGS) {
+      alert(`PERINGATAN ${warningCount}/${MAX_WARNINGS}\n\nKamu terdeteksi meninggalkan tab lembar jawaban. Tetap berada di halaman sampai selesai.`);
+    } else {
+      quizActive = false;
+      alert("PERINGATAN 3/3\n\nBatas perpindahan tab tercapai. Jawaban akan dikumpulkan otomatis.");
+      setTimeout(() => submitAnswers(true), 1200);
+    }
+  }
+  document.addEventListener("visibilitychange", recordTabViolation);
+
+  function getValue(id) {
+    return document.getElementById(id)?.value.trim() || "";
+  }
+  function checkedValues(name) {
+    return [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(el => el.value);
+  }
+  function radioValue(name) {
+    return form.querySelector(`input[name="${name}"]:checked`)?.value || "";
+  }
+
+  function collectData(autoSubmitted) {
+    const answers = {
+      q1: { kodeLabelKabel: getValue("kodeKabel") },
+      q2: {
+        lampuMenyala: checkedValues("lampu"),
+        jumlahLampuMenyala: checkedValues("lampu").length
+      },
+      q3: { jumlahCrimping: getValue("jumlahCrimping") },
+      q4: {
+        ip: ["ip1","ip2","ip3","ip4"].map(name => form.elements[name].value.trim()).join(".")
+      },
+      q5: {
+        terkirim: getValue("terkirim"),
+        diterima: getValue("diterima"),
+        hilang: getValue("hilang"),
+        waktuRataRataMs: getValue("waktuRata")
+      },
+      q6: { nomorKartu: getValue("nomorKartu"), isiKartu: getValue("isiKartu") },
+      q7: { prediksiPing: radioValue("prediksiPing"), alasan: getValue("alasanPrediksi") },
+      q8: { hasilPing: radioValue("hasilPing"), tebakan: radioValue("tebakan") },
+      q9: { penyebab: checkedValues("penyebab"), penyebabLain: getValue("penyebabLain") },
+      q10: { halTersulit: getValue("tersulit"), caraMengatasi: getValue("caraMengatasi") }
+    };
+
+    return {
+      nama: getValue("nama"),
+      kelas: getValue("kelas"),
+      noAbsen: getValue("absen"),
+      tanggal: getValue("tanggal"),
+      answers,
+      jumlahPelanggaran: warningCount,
+      catatanPelanggaran: violationLog,
+      waktu: new Date().toISOString(),
+      statusPengumpulan: autoSubmitted ? "Otomatis - peringatan ke-3" : "Dikirim siswa"
+    };
+  }
+
+  async function submitAnswers(autoSubmitted = false) {
+    if (submitted) return;
+
+    const nama = getValue("nama");
+    const kelas = getValue("kelas");
+    if (!nama || !kelas) {
+      statusBox.textContent = "Isi Nama dan Kelas terlebih dahulu agar jawaban dapat dikumpulkan.";
+      document.getElementById(!nama ? "nama" : "kelas").focus();
+      return;
+    }
+
+    submitted = true;
+    quizActive = false;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "MENGIRIM...";
+    statusBox.textContent = "Sedang mengirim jawaban...";
+
+    const data = collectData(autoSubmitted);
+    if (!GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/")) {
+      statusBox.textContent = "URL Google Apps Script belum dipasang. Hubungi guru/pengelola kuis.";
+      submitBtn.textContent = "BELUM TERKIRIM";
+      submitted = false;
+      quizActive = true;
+      return;
+    }
+
+    try {
+      // Mode no-cors cocok untuk halaman statis; browser tidak dapat membaca balasan Apps Script.
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},
+        body: new URLSearchParams({payload: JSON.stringify(data)})
+      });
+      form.querySelectorAll("input, textarea, button").forEach(el => el.disabled = true);
+      submitBtn.textContent = "JAWABAN TERKIRIM";
+      statusBox.textContent = "Permintaan pengiriman selesai. Silakan tunggu instruksi guru.";
+    } catch (err) {
+      submitted = false;
+      quizActive = !autoSubmitted;
+      submitBtn.disabled = false;
+      submitBtn.textContent = "COBA KIRIM LAGI";
+      statusBox.textContent = "Koneksi bermasalah. Periksa internet lalu coba kirim kembali.";
+    }
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    submitAnswers(false);
+  });
+</script>
+</body>
+</html>
